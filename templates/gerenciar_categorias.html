@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2 class="text-primary mb-4">Gerenciar Categorias</h2>
+    <p class="text-muted">Defina as categorias de trabalho que serão utilizadas no lançamento de horas e na criação de tarefas.</p>
+
+    <div id="alertPlaceholder">
+        </div>
+
+    <div class="card p-4 mb-5 shadow-sm">
+        <h5 class="card-title text-success mb-3">Cadastrar Nova Categoria</h5>
+        
+        <form id="formCadastroCategoria" class="row g-3 align-items-end">
+            
+            <div class="col-md-6 col-lg-8">
+                <label for="inputNomeCategoria" class="form-label">Nome da Categoria</label>
+                <input type="text" class="form-control" id="inputNomeCategoria" placeholder="Ex: Viagem, Administrativo, Manutenção" required>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <button type="submit" class="btn btn-success w-100">
+                    <i class="bi bi-tag-fill me-2"></i> Adicionar Categoria
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card p-4 shadow-sm">
+        <h5 class="card-title mb-3">Categorias Existentes</h5>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr class="table-light">
+                        <th style="width: 10%;">ID</th>
+                        <th>Nome da Categoria</th>
+                        <th style="width: 25%;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaCategorias">
+                    
+                    {% for categoria in categorias %}
+                    <tr data-id="{{ categoria.id }}">
+                        <td>{{ categoria.id }}</td>
+                        <td>{{ categoria.nome }}</td>
+                        <td class="text-nowrap">
+                            <button type="button" class="btn btn-sm btn-primary btn-editar" 
+                                    data-id="{{ categoria.id }}" data-nome="{{ categoria.nome }}" title="Editar Categoria">
+                                <i class="bi bi-pencil"></i> Editar
+                            </button>
+                            <button type="button" class="btn btn-sm btn-danger btn-excluir" 
+                                    data-id="{{ categoria.id }}" title="Excluir Categoria">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr data-id="1"><td>1</td><td>Desenvolvimento</td><td class="text-nowrap"><button type="button" class="btn btn-sm btn-primary btn-editar" data-id="1" data-nome="Desenvolvimento" title="Editar Categoria"><i class="bi bi-pencil"></i> Editar</button> <button type="button" class="btn btn-sm btn-danger btn-excluir" data-id="1" title="Excluir Categoria"><i class="bi bi-trash"></i></button></td></tr>
+                    <tr data-id="2"><td>2</td><td>Reunião</td><td class="text-nowrap"><button type="button" class="btn btn-sm btn-primary btn-editar" data-id="2" data-nome="Reunião" title="Editar Categoria"><i class="bi bi-pencil"></i> Editar</button> <button type="button" class="btn btn-sm btn-danger btn-excluir" data-id="2" title="Excluir Categoria"><i class="bi bi-trash"></i></button></td></tr>
+                    <tr data-id="3"><td>3</td><td>Suporte Técnico</td><td class="text-nowrap"><button type="button" class="btn btn-sm btn-primary btn-editar" data-id="3" data-nome="Suporte Técnico" title="Editar Categoria"><i class="bi bi-pencil"></i> Editar</button> <button type="button" class="btn btn-sm btn-danger btn-excluir" data-id="3" title="Excluir Categoria"><i class="bi bi-trash"></i></button></td></tr>
+                    <tr data-id="4"><td>4</td><td>Administrativo</td><td class="text-nowrap"><button type="button" class="btn btn-sm btn-primary btn-editar" data-id="4" data-nome="Administrativo" title="Editar Categoria"><i class="bi bi-pencil"></i> Editar</button> <button type="button" class="btn btn-sm btn-danger btn-excluir" data-id="4" title="Excluir Categoria"><i class="bi bi-trash"></i></button></td></tr>
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">{% if not categorias %}Nenhuma categoria cadastrada. Use o formulário acima.{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="modalEdicaoCategoria" tabindex="-1" aria-labelledby="modalEdicaoCategoriaLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalEdicaoCategoriaLabel">Editar Categoria</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="formEdicaoCategoria">
+                <input type="hidden" id="editCategoriaId">
+                <div class="mb-3">
+                    <label for="editNomeCategoria" class="form-label">Nome</label>
+                    <input type="text" class="form-control" id="editNomeCategoria" required>
+                </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary" id="btnSalvarEdicaoCategoria">Salvar Alterações</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+{% endblock content %}
+
+{% block extra_scripts %}
+    <script src="{{ url_for('static', filename='js/script-admin-categorias.js') }}"></script>
+{% endblock extra_scripts %}

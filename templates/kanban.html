@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="row mb-4 align-items-center">
+        <div class="col">
+            <h2 class="text-primary"><i class="fas fa-columns me-2"></i> Quadro Kanban</h2>
+        </div>
+        <div class="col-auto">
+            <a href="{{ url_for('lembretes') }}" class="btn btn-outline-secondary shadow-sm">
+                <i class="fas fa-list"></i> Voltar para a Lista
+            </a>
+        </div>
+    </div>
+
+    <div class="card mb-4 shadow-sm border-0">
+        <div class="card-body py-3">
+            <div class="row g-3">
+                
+                <div class="col-md-3 col-sm-6">
+                    <label for="filtroPrioridade" class="form-label small text-muted mb-0">Prioridade</label>
+                    <select class="form-select form-select-sm" id="filtroPrioridade">
+                        <option value="todas" selected>Todas</option>
+                        <option value="alta">Alta</option>
+                        <option value="media">Média</option>
+                        <option value="baixa">Baixa</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-3 col-sm-6">
+                    <label for="filtroCategoria" class="form-label small text-muted mb-0">Categoria</label>
+                    <select class="form-select form-select-sm" id="filtroCategoria">
+                        <option value="todas" selected>Todas</option>
+                        {% for categoria in categorias %}
+                        <option value="{{ categoria.id }}">{{ categoria.nome | capitalize }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6 col-sm-12">
+                    <label for="filtroBusca" class="form-label small text-muted mb-0">Buscar Tarefa</label>
+                    <input type="text" class="form-control form-control-sm" id="filtroBusca" placeholder="Digite o título ou descrição...">
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="row kanban-board">
+        
+        {% for coluna_nome, tarefas_lista in colunas_kanban.items() %}
+        {% set coluna_id = coluna_nome | replace(' ', '-') | lower %}
+        
+        <div class="col-lg-4 col-md-4 mb-4">
+            <div class="card kanban-column h-100 shadow-sm border-0">
+                <div class="card-header text-white bg-primary">
+                    <h5 class="mb-0">{{ coluna_nome }} ({{ tarefas_lista | length }})</h5>
+                </div>
+                
+                <div class="card-body kanban-list" id="lista-{{ coluna_id }}" data-status-kanban="{{ coluna_nome }}">
+                    
+                    {% for lembrete in tarefas_lista %}
+                    
+                        {% set prioridade_badge = {'alta': 'danger', 'media': 'warning', 'baixa': 'info'} %}
+                        {% set prioridade_cor = prioridade_badge.get(lembrete.prioridade | lower, 'secondary') %}
+                        
+                        <div class="card mb-3 kanban-item shadow-sm" data-id="{{ lembrete.id }}" data-prioridade="{{ lembrete.prioridade }}" data-categoria="{{ lembrete.categoria_nome }}">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h6 class="card-title text-truncate mb-1">{{ lembrete.descricao | split(' - ', 1) | first | default('Sem Título') }}</h6>
+                                    <span class="badge bg-{{ prioridade_cor }} text-uppercase ms-2">{{ lembrete.prioridade }}</span>
+                                </div>
+                                
+                                <p class="card-text small text-muted mb-2">
+                                    {{ lembrete.descricao | split(' - ', 1) | last | default('Nenhuma descrição.') }}
+                                </p>
+
+                                <div class="small mt-2">
+                                    <span class="badge bg-light text-dark me-2 border">{{ lembrete.categoria_nome | capitalize }}</span>
+                                </div>
+                                
+                                <div class="small mt-2 border-top pt-1">
+                                    <i class="fas fa-clock me-1 text-danger"></i> 
+                                    <span class="fw-bold">Prazo:</span> {{ lembrete.prazo }}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    
+                    {% if not tarefas_lista %}
+                    <p class="text-center text-muted small mt-4">Nenhuma tarefa nesta coluna.</p>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+        
+        {% endfor %}
+        
+    </div>
+{% endblock %}
+
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/kanban.js') }}"></script>
+{% endblock %}
+
+{% block styles %}
+<style>
+    /* Estilos para o Kanban */
+    .kanban-column {
+        min-height: 80vh; /* Altura mínima para arrastar */
+        display: flex;
+        flex-direction: column;
+    }
+    .kanban-list {
+        min-height: 50px; /* Garante que a área de destino esteja visível mesmo vazia */
+        background-color: #f8f9fa; /* Levemente cinza para destacar */
+        padding: 15px;
+        flex-grow: 1;
+    }
+    .kanban-item {
+        cursor: grab;
+    }
+    .kanban-item:active {
+        cursor: grabbing;
+    }
+    .sortable-ghost {
+        opacity: 0.4;
+        background-color: #cce5ff !important; /* Cor ao arrastar */
+    }
+    
+    /* Cores de cabeçalho para diferenciar as colunas (Opcional) */
+    .kanban-board > div:nth-child(1) .card-header { /* A Fazer */
+        background-color: #0d6efd !important; 
+    }
+    .kanban-board > div:nth-child(2) .card-header { /* Fazendo */
+        background-color: #ffc107 !important; 
+        color: #212529 !important;
+    }
+    .kanban-board > div:nth-child(3) .card-header { /* Finalizado */
+        background-color: #198754 !important;
+    }
+</style>
+{% endblock %}

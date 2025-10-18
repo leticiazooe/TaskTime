@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2 class="text-primary mb-4">Cadastrar Nova Tarefa (To Do List)</h2>
+
+    <div class="card p-4">
+        <form id="formNovaTarefa">
+            
+            
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label for="inputNome" class="form-label">Nome</label>
+                    <input type="text" class="form-control" id="inputNome" placeholder="Responsável pela Tarefa" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="selectFabrica" class="form-label">Fábrica</label>
+                    <select class="form-select" id="selectFabrica">
+                        <option value="" disabled selected>Selecione a Fábrica</option>
+                        <option value="fabrica1">Fábrica 1</option>
+                        <option value="fabrica2">Fábrica 2</option>
+                        <option value="fabrica4">Fábrica 4</option>
+                        <option value="extrema">Extrema</option>
+                        <option value="casabranca">Casa Branca</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row mb-4">
+                
+                <div class="col-md-6">
+                    <label for="selectDepartamento" class="form-label">Departamento</label>
+                    <select class="form-select" id="selectDepartamento" disabled>
+                        <option value="" disabled selected>Selecione uma Fábrica primeiro</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="selectCategoria" class="form-label">Categoria</label>
+                    <select class="form-select" id="selectCategoria" required>
+                        <option value="" disabled selected>Selecione a Categoria</option>
+                        <option value="Desenvolvimento">Desenvolvimento</option>
+                        <option value="Suporte Tecnico">Suporte Técnico</option>
+                        <option value="Reuniao">Reunião</option>
+                        <option value="Administrativo">Administrativo</option>
+                        <option value="Criacao de Conteudo">Criação de Conteúdo</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                
+            </div>
+            <h5 class="card-title mb-4">Detalhes da Tarefa</h5>
+            
+            <div class="mb-4">
+                <textarea class="form-control" id="descricaoTarefa" rows="3" placeholder="Detalhe o que precisa ser feito..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Cadastrar Tarefa</button>
+        </form>
+    </div>
+
+{% endblock content %}
+
+{% block extra_scripts %}
+    <script src="{{ url_for('static', filename='js/script-todo.js') }}"></script>
+{% endblock extra_scripts %}

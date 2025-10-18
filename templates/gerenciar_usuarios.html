@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2 class="text-primary mb-4">Gerenciar Usuários</h2>
+    
+    <div id="alertPlaceholder">
+        </div>
+
+    <div class="card p-4 mb-5 shadow-sm">
+        <h5 class="card-title text-success mb-3">Cadastrar Novo Usuário</h5>
+        
+        <form id="formCadastroUsuario" class="row g-3">
+            
+            <div class="col-md-6">
+                <label for="inputNome" class="form-label">Nome</label>
+                <input type="text" class="form-control" id="inputNome" required>
+            </div>
+            <div class="col-md-6">
+                <label for="inputSobrenome" class="form-label">Sobrenome</label>
+                <input type="text" class="form-control" id="inputSobrenome" required>
+            </div>
+
+            <div class="col-md-6">
+                <label for="inputEmail" class="form-label">Email</label>
+                <input type="email" class="form-control" id="inputEmail" placeholder="usuario@empresa.com" required>
+            </div>
+            <div class="col-md-6">
+                <label for="inputRegistro" class="form-label">Registro (ID Único)</label>
+                <input type="text" class="form-control" id="inputRegistro" placeholder="Ex: A12345" required>
+            </div>
+
+            <div class="col-md-6">
+                <label for="inputSenha" class="form-label">Senha</label>
+                <input type="password" class="form-control" id="inputSenha" required>
+            </div>
+            <div class="col-md-6">
+                <label for="inputConfirmaSenha" class="form-label">Confirmar Senha</label>
+                <input type="password" class="form-control" id="inputConfirmaSenha" required>
+            </div>
+
+            <div class="col-md-6">
+                <label for="selectFabrica" class="form-label">Fábrica</label>
+                <select class="form-select" id="selectFabrica">
+                    <option selected value="">N/A (Selecione)</option>
+                    <option value="fabrica1">Fábrica 1</option>
+                    <option value="extrema">Extrema</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="selectDepartamento" class="form-label">Departamento</label>
+                <select class="form-select" id="selectDepartamento">
+                    <option selected value="">N/A (Selecione)</option>
+                    <option value="TI">TI</option>
+                    <option value="RH">Recursos Humanos</option>
+                </select>
+            </div>
+            
+            <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-success w-100">
+                    <i class="bi bi-person-plus-fill me-2"></i> Cadastrar Usuário
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card p-4 shadow-sm">
+        <h5 class="card-title mb-3">Usuários Cadastrados</h5>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr class="table-light">
+                        <th>Registro</th>
+                        <th>Nome Completo</th>
+                        <th>Email</th>
+                        <th>Fábrica/Depto</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaUsuarios">
+                    {% for usuario in usuarios %}
+                    <tr data-id="{{ usuario.id }}">
+                        <td><strong>{{ usuario.registro }}</strong></td>
+                        <td>{{ usuario.nome }} {{ usuario.sobrenome }}</td>
+                        <td>{{ usuario.email }}</td>
+                        <td>{{ usuario.fabrica }} / {{ usuario.departamento }}</td>
+                        <td class="text-nowrap">
+                            <button type="button" class="btn btn-sm btn-primary btn-editar" 
+                                    data-id="{{ usuario.id }}" title="Editar Usuário">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-danger btn-excluir" 
+                                    data-id="{{ usuario.id }}" title="Excluir Usuário">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">Nenhum usuário cadastrado encontrado.</td>
+                    </tr>
+                    {% endfor %}
+                    
+                    <tr data-id="998">
+                        <td>A1002</td>
+                        <td>Maria Clara</td>
+                        <td>m.clara@empresa.com</td>
+                        <td>Fábrica 2 / RH</td>
+                        <td class="text-nowrap">
+                            <button type="button" class="btn btn-sm btn-primary btn-editar" data-id="998" title="Editar Usuário"><i class="bi bi-pencil"></i></button>
+                            <button type="button" class="btn btn-sm btn-danger btn-excluir" data-id="998" title="Excluir Usuário"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr data-id="999">
+                        <td>A1001</td>
+                        <td>João Silva</td>
+                        <td>j.silva@empresa.com</td>
+                        <td>Extrema / TI</td>
+                        <td class="text-nowrap">
+                            <button type="button" class="btn btn-sm btn-primary btn-editar" data-id="999" title="Editar Usuário"><i class="bi bi-pencil"></i></button>
+                            <button type="button" class="btn btn-sm btn-danger btn-excluir" data-id="999" title="Excluir Usuário"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                    </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="modalEdicao" tabindex="-1" aria-labelledby="modalEdicaoLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalEdicaoLabel">Editar Usuário: <span id="usuarioNomeEdit"></span></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>O formulário de edição do usuário selecionado será carregado aqui (via AJAX ou Jinja).</p>
+            <p class="text-danger">Aviso: A edição de senha requer campos específicos.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+            <button type="button" class="btn btn-primary" id="btnSalvarEdicao">Salvar Alterações</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+{% endblock content %}
+
+{% block extra_scripts %}
+    <script src="{{ url_for('static', filename='js/script-admin-usuarios.js') }}"></script>
+{% endblock extra_scripts %}

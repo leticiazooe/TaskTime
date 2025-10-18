@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+     
+    <h2 class="text-primary mb-4">Lançamento de Horas Trabalhadas</h2>
+    <div class="row mb-4">
+                <div class="col-md-12">
+                    <div class="p-3 bg-light border rounded">
+                        <div class="form-check form-switch d-flex align-items-center mb-0">
+                            <i class="fas fa-link me-3 text-secondary"></i>
+                            <input class="form-check-input flex-shrink-0" type="checkbox" id="checkVincularTodo" style="transform: scale(1.2);">
+                            <label class="form-check-label ms-3 fw-semibold" for="checkVincularTodo">Vincular esta hora a uma **Tarefa Pendente (To Do)**</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-5" id="selectTarefaTodoRow" style="display: none;">
+                <div class="col-md-12">
+                    <label for="selectTarefa" class="form-label text-muted">Selecione a Tarefa Pendente</label>
+                    <select class="form-select" id="selectTarefa">
+                        <option value="" disabled selected>-- Escolha uma tarefa para vincular --</option>
+                        <option value="1">ID 1: Corrigir Bug X na Aplicação</option>
+                        <option value="2">ID 2: Preparar Relatório Semanal</option>
+                    </select>
+                </div>
+            </div>
+
+    <div class="card p-4">
+        <form id="formLancamentoHoras">
+            
+            <h5 class="card-title mb-4">Informações do Funcionário</h5>
+            
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label for="inputNome" class="form-label">Nome</label>
+                    <input type="text" class="form-control" id="inputNome" placeholder="Seu Nome Completo" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="selectFabrica" class="form-label">Fábrica</label>
+                    <select class="form-select" id="selectFabrica" required>
+                        <option value="" disabled selected>Selecione a Fábrica</option>
+                        <option value="fabrica1">Fábrica 1</option>
+                        <option value="fabrica2">Fábrica 2</option>
+                        <option value="fabrica4">Fábrica 4</option>
+                        <option value="extrema">Extrema</option>
+                        <option value="casabranca">Casa Branca</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label for="selectDepartamento" class="form-label">Departamento</label>
+                    <select class="form-select" id="selectDepartamento" required disabled>
+                        <option value="" disabled selected>Selecione uma Fábrica primeiro</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="selectCategoria" class="form-label">Categoria</label>
+                    <select class="form-select" id="selectCategoria" required>
+                        <option value="" disabled selected>Selecione a Categoria</option>
+                        <option value="desenvolvimento">Desenvolvimento</option>
+                        <option value="suporte">Suporte</option>
+                        <option value="reuniao">Reunião</option>
+                        <option value="treinamento">Treinamento</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="row mb-5" id="rowRfc" style="display: none;">
+                <div class="col-md-6">
+                    <label for="inputRfc" class="form-label text-danger">RFC (Change Request)</label>
+                    <input type="text" class="form-control border-danger" id="inputRfc" placeholder="Ex: RFC0012345" aria-describedby="rfcHelp">
+                    <div id="rfcHelp" class="form-text">Obrigatório para tarefas de Desenvolvimento.</div>
+                </div>
+            </div>
+            
+            <h5 class="card-title mb-4">Detalhes da Tarefa</h5>
+            
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <button type="button" class="btn btn-success w-100" id="btnInicioTarefa">
+                        <i class="fas fa-play"></i> Início Tarefa
+                    </button>
+                </div>
+                <div class="col-md-3">
+                    <button type="button" class="btn btn-danger w-100" id="btnFimTarefa" disabled>
+                        <i class="fas fa-stop"></i> Fim Tarefa
+                    </button>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <label for="dataInicial" class="form-label">Data Inicial</label>
+                    <input type="date" class="form-control" id="dataInicial" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="horaInicial" class="form-label">Hora Inicial</label>
+                    <input type="time" class="form-control" id="horaInicial" required step="1">
+                </div>
+                <div class="col-md-3">
+                    <label for="dataFinal" class="form-label">Data Final</label>
+                    <input type="date" class="form-control" id="dataFinal" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="horaFinal" class="form-label">Hora Final</label>
+                    <input type="time" class="form-control" id="horaFinal" required step="1">
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-md-6">
+                    <label for="tempoTotal" class="form-label">Tempo Total de Execução</label>
+                    <input type="text" class="form-control" id="tempoTotal" readonly placeholder="Calculado Automaticamente">
+                </div>
+                <div class="col-md-6">
+                    <label for="descricaoTarefa" class="form-label">Descrição da Tarefa</label>
+                    <textarea class="form-control" id="descricaoTarefa" rows="2" required></textarea>
+                </div>
+            </div>
+           
+
+            <button type="submit" class="btn btn-primary w-100">Lançar Horas</button>
+        </form>
+    </div>
+
+{% endblock content %}
+
+{% block extra_scripts %}
+    <script src="{{ url_for('static', filename='js/script-horas.js') }}"></script>
+{% endblock extra_scripts %}

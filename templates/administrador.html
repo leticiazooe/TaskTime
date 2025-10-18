@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2 class="text-primary mb-4">Painel do Administrador</h2>
+    <div class="alert alert-danger" role="alert">
+        <i class="bi bi-shield-fill-exclamation"></i> Acesso restrito. Esta área permite o gerenciamento de configurações essenciais do sistema.
+    </div>
+    
+    <h3 class="mb-3">Gerenciamento de Entidades</h3>
+    
+    <div class="row g-4">
+        
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ url_for('gerenciar_usuarios') }}" class="card p-4 h-100 shadow-sm text-decoration-none border-primary">
+                <h5 class="card-title text-primary"><i class="bi bi-people-fill me-2"></i> Usuários</h5>
+                <p class="card-text text-muted">Criação, edição e exclusão de contas de usuários, incluindo dados de registro.</p>
+                <ul class="list-unstyled small text-dark mt-2">
+                    <li><i class="bi bi-check-circle me-1"></i> Nome, Sobrenome, E-mail, Senha</li>
+                    <li><i class="bi bi-check-circle me-1"></i> Campo "Registro" (ID único)</li>
+                </ul>
+            </a>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ url_for('configurar_localizacao') }}" class="card p-4 h-100 shadow-sm text-decoration-none">
+                <h5 class="card-title text-dark"><i class="bi bi-geo-alt-fill me-2"></i> Fábricas e Departamentos</h5>
+                <p class="card-text text-muted">Definição e organização de todas as unidades fabris e setores internos.</p>
+                <ul class="list-unstyled small text-dark mt-2">
+                    <li><i class="bi bi-gear-fill me-1"></i> Criar/Editar Fábricas</li>
+                    <li><i class="bi bi-gear-fill me-1"></i> Criar/Editar Departamentos</li>
+                </ul>
+            </a>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ url_for('gerenciar_categorias') }}" class="card p-4 h-100 shadow-sm text-decoration-none">
+                <h5 class="card-title text-dark"><i class="bi bi-tags-fill me-2"></i> Categorias</h5>
+                <p class="card-text text-muted">Gestão das categorias usadas em lançamentos de horas e tarefas (Ex: Desenvolvimento, Suporte, Administrativo).</p>
+                <ul class="list-unstyled small text-dark mt-2">
+                    <li><i class="bi bi-pencil-fill me-1"></i> Cadastro de Novas Categorias</li>
+                    <li><i class="bi bi-trash-fill me-1"></i> Exclusão e Edição</li>
+                </ul>
+            </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ url_for('gerenciar_processos') }}" class="card p-4 h-100 shadow-sm text-decoration-none">
+                <h5 class="card-title text-dark"><i class="bi bi-diagram-3-fill me-2"></i> Processos e Fluxos</h5>
+                <p class="card-text text-muted">Configuração de fluxos de trabalho, etapas e regras de aprovação no TaskFlow.</p>
+                <ul class="list-unstyled small text-dark mt-2">
+                    <li><i class="bi bi-plus-square-fill me-1"></i> Criação de Fluxos</li>
+                    <li><i class="bi bi-arrow-repeat me-1"></i> Edição de Etapas</li>
+                </ul>
+            </a>
+        </div>
+
+    </div>
+{% endblock %}

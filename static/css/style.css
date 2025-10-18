@@ -1,0 +1,85 @@
+/* ======================================================= */
+/* --- Estilos Aplicados Principalmente à Tela de Login --- */
+/* ======================================================= */
+
+/* Centraliza o Cartão de Login na Tela */
+body {
+    background-color: #f8f8f8; /* Fundo cinza claro */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilo do Cartão Principal de Login */
+.login-card {
+    background-color: white;
+    padding: 3rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    max-width: 900px;
+    width: 90%;
+}
+
+/* Título "Task Flow" */
+.task-flow-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+}
+
+/* Labels do formulário */
+.form-label {
+    font-weight: bold;
+}
+
+/* Botão de Login (com gradiente) */
+.btn-login {
+    background: linear-gradient(to top, #3a97e4, #57a8ec);
+    border: none;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+}
+
+.btn-login:hover {
+    background: linear-gradient(to top, #2e88d6, #4298e1);
+    color: white;
+}
+
+/* Estilos para Imagem/Conteúdo Lateral */
+.row.align-items-start {
+    align-items: start !important; 
+}
+
+.login-image {
+    max-height: 250px;
+    width: auto;
+    padding-left: 1.5rem; 
+}
+/* ======================================= */
+/* --- Estilo Específico do Rodapé --- */
+/* ======================================= */
+/* Garante que o rodapé ocupe 100% da largura e que o texto esteja centralizado */
+footer {
+    width: 100%; 
+    text-align: center;
+    /* Se você quiser fixar o rodapé na parte inferior da tela, 
+       descomente as três linhas abaixo, mas isso pode sobrepor o conteúdo */
+    /* position: fixed;
+    bottom: 0;
+    left: 0; */
+}
+
+/* Dentro de static/css/style.css */
+
+.color-box {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    vertical-align: middle;
+    margin-right: 8px;
+}
